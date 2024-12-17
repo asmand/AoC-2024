@@ -6,13 +6,13 @@ file_name = ARGV[0]
 
 input = File.read(file_name).strip
 
-res = ''
+res = []
 input.chars.each_with_index do |char, index|
   if index % 2 == 0
-    id = (index / 2).to_s
-    res += (0...char.to_i).collect { id.to_s }.join
+    id = (index / 2)
+    char.to_i.times { res << id }
   else
-    res += (0...char.to_i).collect { '.' }.join
+    char.to_i.times { res << '.' }
   end
 end 
 
@@ -36,7 +36,7 @@ start = 0
 stop = res.length - 1
 
 while start < stop
-  puts res
+  # pp res
   start = seek(res, start, '.')
   stop = anti_seek(res, stop, '.')
   if start < stop
@@ -45,8 +45,8 @@ while start < stop
   end
 end
 
-puts res
+# pp res
 
-checksum = res.chars.each_with_index.reduce(0) { |sum, (char, index)| sum + char.to_i * index }
+checksum = res.each_with_index.reduce(0) { |sum, (char, index)| sum + char.to_i * index }
 
 puts "checksum is #{checksum}"
